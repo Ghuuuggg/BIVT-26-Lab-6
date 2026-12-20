@@ -99,7 +99,7 @@ namespace Lab6
                 return null;
 
             string[] words = Regex.Matches(
-                    text, @"(?<![\p{L}\d'`\-])[\p{L}'`\-]+(?![\p{L}\d'`\-])")
+                    text, @"(?<![\p{L}\d'\-])[\p{L}'\-]+(?![\p{L}\d'\-])")
                 .Cast<Match>()
                 .Select(m => m.Value)
                 .Where(w => Regex.IsMatch(w, @"\p{L}"))
@@ -131,8 +131,9 @@ namespace Lab6
         {
             string text = new string(symbols);
 
+            // точка между двумя цифрами (1.6) не считается концом предложения
             string[] sentences = Regex.Matches(
-                    text, @"[^.!?]+[.!?]*|[.!?]+")
+                    text, @"(?:[^.!?]|(?<=\d)\.(?=\d))+[.!?]*|[.!?]+")
                 .Cast<Match>()
                 .Select(m => m.Value.Trim())
                 .Where(s => s.Length > 0)
@@ -154,7 +155,7 @@ namespace Lab6
                 answer = text;
 
                 Match[] matches = Regex.Matches(
-                        text, @"(?<![\p{L}\d'`\-])[\p{L}'`\-]+(?![\p{L}\d'`\-])")
+                        text, @"(?<![\p{L}\d'\-])[\p{L}'\-]+(?![\p{L}\d'\-])")
                     .Cast<Match>()
                     .Where(m => Regex.IsMatch(m.Value, @"\p{L}"))
                     .ToArray();
@@ -316,8 +317,7 @@ namespace Lab6
             return answer;
         }
 
-        public int Task5(char[][] symbols,
-            ref string[][] words, out string[] texts)
+        public int Task5(char[][] symbols, ref string[][] words, out string[] texts)
         {
             int answer = 0;
             texts = null;
